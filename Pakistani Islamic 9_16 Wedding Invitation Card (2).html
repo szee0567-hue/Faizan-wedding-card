@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaadi Mubarak — Pakistani Islamic Wedding Invitation</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & PER-SLIDE PALETTES (ZERO EXTERNAL NETWORK DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --font-display: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      --gold-bright: #fce5a6;
+      --gold-mid: #d8a74a;
+      --gold-deep: #8c6016;
+      --ivory: #fdf7eb;
+      --ivory-soft: rgba(253, 247, 235, 0.88);
+      --ink-dark: #140f08;
+
+      --radius-card: 22px;
+      --radius-panel: 16px;
+      --radius-pill: 999px;
+
+      /* Slide 0: Cover — Deep Emerald, Crimson & Gold */
+      --bg-top: #063827;
+      --bg-mid: #4e0d1e;
+      --bg-bot: #041f16;
+      --accent-glow: rgba(252, 229, 166, 0.24);
+    }
+
+    /* Slide 1: Mehndi — Rich Festive Green & Gold */
+    .theme-slide-1 {
+      --bg-top: #0b4f2f;
+      --bg-mid: #14693e;
+      --bg-bot: #052917;
+      --accent-glow: rgba(250, 204, 21, 0.24);
+    }
+
+    /* Slide 2: Barat — Rich Royal Crimson/Burgundy & Gold */
+    .theme-slide-2 {
+      --bg-top: #640c20;
+      --bg-mid: #3f0613;
+      --bg-bot: #210209;
+      --accent-glow: rgba(251, 113, 133, 0.24);
+    }
+
+    /* Slide 3: Walima & Host Contact — Rich Emerald/Midnight Teal & Gold */
+    .theme-slide-3 {
+      --bg-top: #063942;
+      --bg-mid: #0a4f44;
+      --bg-bot: #031f24;
+      --accent-glow: rgba(252, 229, 166, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #070908;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 0;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 16px;
+        background:
+          radial-gradient(circle at 18% 20%, rgba(16, 86, 63, 0.28), transparent 46%),
+          radial-gradient(circle at 82% 80%, rgba(126, 19, 44, 0.28), transparent 46%),
+          #070908;
+      }
+    }
+
+    /* =========================================================================
+       9:16 PORTRAIT STORY REEL SHELL
+       ========================================================================= */
+    .card-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 15%, var(--accent-glow), transparent 58%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      transition: background 0.4s ease;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+
+    @media (min-width: 520px) {
+      .card-shell {
+        height: min(94dvh, 840px);
+        max-height: 840px;
+        border-radius: 28px;
+        border: 1.5px solid rgba(252, 229, 166, 0.42);
+      }
+    }
+
+    /* Gold Geometric Jaali & Zari Pattern Overlay */
+    .zari-jaali-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.16;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(252, 229, 166, 0.38) 0px,
+          rgba(252, 229, 166, 0.38) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(252, 229, 166, 0.38) 0px,
+          rgba(252, 229, 166, 0.38) 1px,
+          transparent 1px,
+          transparent 16px
+        );
+    }
+
+    /* Multi-Layered Flower Petal Shower Canvas */
+    #petalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      display: block;
+    }
+
+    /* =========================================================================
+       TOP BAR: PROGRESS INDICATORS, UTILITY BUTTONS & CHAPTER TABS
+       ========================================================================= */
+    .top-chrome {
+      position: relative;
+      z-index: 10;
+      padding: 10px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: linear-gradient(180deg, rgba(5, 8, 7, 0.8) 0%, rgba(5, 8, 7, 0) 100%);
+    }
+
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .progress-seg {
+      height: 3.5px;
+      border-radius: var(--radius-pill);
+      background: rgba(253, 247, 235, 0.24);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-mid), var(--gold-bright));
+      transition: width 0.15s ease;
+    }
+
+    .utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid rgba(252, 229, 166, 0.38);
+      background: rgba(11, 15, 13, 0.74);
+      color: var(--ivory);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(252, 229, 166, 0.17);
+      border-color: var(--gold-bright);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn.active-state {
+      background: rgba(216, 167, 74, 0.25);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .chapter-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .chapter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chapter-tab {
+      appearance: none;
+      flex: 1 0 auto;
+      border: 1px solid rgba(252, 229, 166, 0.24);
+      background: rgba(10, 14, 12, 0.54);
+      color: rgba(253, 247, 235, 0.76);
+      border-radius: var(--radius-pill);
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-tab.is-current {
+      background: linear-gradient(135deg, rgba(252, 229, 166, 0.28), rgba(216, 167, 74, 0.16));
+      color: var(--gold-bright);
+      border-color: var(--gold-bright);
+    }
+
+    /* =========================================================================
+       SLIDE STAGE & MUGHAL MEHRAB CARD STYLING
+       ========================================================================= */
+    .stage-viewport {
+      position: relative;
+      z-index: 7;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 6px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(252, 229, 166, 0.35) transparent;
+    }
+
+    .slide-card {
+      position: relative;
+      border-radius: var(--radius-card);
+      border: 1.5px solid rgba(252, 229, 166, 0.48);
+      background: linear-gradient(170deg, rgba(16, 20, 18, 0.82) 0%, rgba(9, 12, 11, 0.9) 100%);
+      padding: 16px 14px;
+      box-shadow:
+        inset 0 0 0 4px rgba(252, 229, 166, 0.12),
+        0 14px 34px rgba(0, 0, 0, 0.54);
+      animation: slideReveal 0.3s ease-out;
+    }
+
+    @keyframes slideReveal {
+      0% {
+        transform: translateY(7px) scale(0.988);
+      }
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .mehrab-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 3px;
+    }
+
+    .bismillah-line {
+      font-family: var(--font-display);
+      font-size: 19px;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      text-align: center;
+      margin: 2px 0 5px;
+      line-height: 1.35;
+    }
+
+    .islamic-pill {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(252, 229, 166, 0.42);
+      background: rgba(252, 229, 166, 0.12);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-align: center;
+    }
+
+    .kicker-line {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin: 0 0 5px;
+    }
+
+    .couple-names {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 5.8vw, 28px);
+      line-height: 1.22;
+      text-align: center;
+      color: var(--ivory);
+      margin: 3px 0 8px;
+      font-weight: 700;
+    }
+
+    .couple-amp {
+      display: block;
+      color: var(--gold-bright);
+      font-style: italic;
+      font-size: 16px;
+      margin: 2px 0;
+    }
+
+    .ceremony-heading {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 6vw, 28px);
+      line-height: 1.18;
+      text-align: center;
+      color: var(--gold-bright);
+      margin: 2px 0 7px;
+    }
+
+    .lead-copy {
+      font-size: 12.5px;
+      line-height: 1.48;
+      text-align: center;
+      color: var(--ivory-soft);
+      margin: 0 0 10px;
+    }
+
+    .detail-panel {
+      border-radius: var(--radius-panel);
+      background: rgba(255, 253, 247, 0.06);
+      border: 1px solid rgba(252, 229, 166, 0.26);
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+
+    .panel-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin: 0 0 2px;
+    }
+
+    .panel-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ivory);
+      margin: 0;
+      line-height: 1.38;
+    }
+
+    .panel-sub {
+      font-size: 11.5px;
+      color: var(--ivory-soft);
+      margin: 3px 0 0;
+      line-height: 1.38;
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(252, 229, 166, 0.45), transparent);
+      margin: 7px 0;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .cd-cell {
+      background: rgba(8, 12, 10, 0.68);
+      border: 1px solid rgba(252, 229, 166, 0.34);
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.15;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ivory-soft);
+      margin-top: 2px;
+    }
+
+    /* Action Buttons */
+    .cta-gold-btn {
+      appearance: none;
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10.5px 15px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      background: linear-gradient(135deg, #fee9b0 0%, #dfb051 52%, #b58227 100%);
+      box-shadow: 0 6px 20px rgba(216, 167, 74, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+
+    .cta-gold-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .cta-gold-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ghost-pill-btn {
+      appearance: none;
+      border: 1px solid rgba(252, 229, 166, 0.42);
+      background: rgba(252, 229, 166, 0.11);
+      color: var(--ivory);
+      border-radius: var(--radius-pill);
+      padding: 8.5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .ghost-pill-btn:hover {
+      background: rgba(252, 229, 166, 0.22);
+    }
+
+    .ghost-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 7px;
+    }
+
+    /* =========================================================================
+       BOTTOM PREV / NEXT BAR
+       ========================================================================= */
+    .bottom-nav {
+      position: relative;
+      z-index: 10;
+      padding: 8px 14px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(0deg, rgba(5, 8, 7, 0.88) 0%, rgba(5, 8, 7, 0) 100%);
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid rgba(252, 229, 166, 0.42);
+      background: rgba(13, 18, 16, 0.84);
+      color: var(--ivory);
+      border-radius: var(--radius-pill);
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(252, 229, 166, 0.2);
+      border-color: var(--gold-bright);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.96);
+    }
+
+    .slide-counter {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(14, 19, 17, 0.96);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-bright);
+      border-radius: var(--radius-pill);
+      padding: 8px 15px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-bar.is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main id="cardShell" class="card-shell" aria-label="Pakistani Islamic Wedding Invitation Story Reel">
+    <div class="zari-jaali-layer" aria-hidden="true"></div>
+    <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+    <!-- Top Chrome -->
+    <header class="top-chrome">
+      <div id="progressStrip" class="progress-strip" aria-hidden="true">
+        <div class="progress-seg"><div class="progress-fill"></div></div>
+        <div class="progress-seg"><div class="progress-fill"></div></div>
+        <div class="progress-seg"><div class="progress-fill"></div></div>
+        <div class="progress-seg"><div class="progress-fill"></div></div>
+      </div>
+
+      <div class="utility-row">
+        <div class="utility-group">
+          <button id="btnSoundToggle" type="button" class="ctrl-btn" aria-pressed="false">
+            <span>🔔</span>
+            <span>Sound: <strong id="soundLabel">Off</strong></span>
+          </button>
+          <button id="btnPetalToggle" type="button" class="ctrl-btn active-state" aria-pressed="true">
+            <span>🌸</span>
+            <span>Petals: <strong id="petalLabel">On</strong></span>
+          </button>
+        </div>
+
+        <div class="utility-group">
+          <button id="btnPetalBoost" type="button" class="ctrl-btn" title="Toss a burst of flower petals">
+            <span>✨</span>
+            <span>Shower</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="chapterTabs" class="chapter-tabs" aria-label="Story Slides">
+        <button type="button" class="chapter-tab is-current" data-slide="0">Cover</button>
+        <button type="button" class="chapter-tab" data-slide="1">Mehndi</button>
+        <button type="button" class="chapter-tab" data-slide="2">Barat</button>
+        <button type="button" class="chapter-tab" data-slide="3">Walima &amp; Contact</button>
+      </nav>
+    </header>
+
+    <!-- Active Slide Stage (Immediately Populated on Load) -->
+    <section id="stageViewport" class="stage-viewport" aria-live="polite">
+      <div id="slideMount"></div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="bottom-nav">
+      <button id="btnPrevSlide" type="button" class="nav-btn" aria-label="Previous slide">
+        <span>←</span>
+        <span>Prev</span>
+      </button>
+      <div id="slideCounter" class="slide-counter">1 / 4</div>
+      <button id="btnNextSlide" type="button" class="nav-btn" aria-label="Next slide">
+        <span>Next</span>
+        <span>→</span>
+      </button>
+    </footer>
+  </main>
+
+  <div id="toastBar" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         WEDDING INVITATION DATA (READ-ONLY FOR GUESTS, ZERO EDITOR UI)
+         ===================================================================== */
+      var INVITATION_DATA = {
+        groom: "Faizan Haider",
+        bride: "D/O Muhammad Raza Ali Jafri",
+        groomFamily: "Mr. and Mrs. Mazhar Hussain",
+        brideFamily: "Mr. and Mrs. Muhammad Raza Ali Jafri",
+        countdownTarget: "2026-12-26T19:00:00",
+        hostPhone: "+923249650196",
+        hostNote: "Mr. and Mrs. Mazhar Hussain & Mr. and Mrs. Muhammad Raza Ali Jafri warmly request the honour of your presence and prayers.",
+
+        mehndiTitle: "Mehndi",
+        mehndiDate: "2026-12-26",
+        mehndiTime: "7:00 PM",
+        mehndiVenue: "Village Jhun Home Sweet Home",
+        mehndiAddress: "Village Jhun",
+        mehndiNotes: "Festive marigold, henna & joyful family evening",
+        mehndiMapQuery: "Village Jhun Home Sweet Home",
+
+        baratTitle: "Barat",
+        baratDate: "2026-12-27",
+        baratTime: "7:30 PM",
+        baratVenue: "Galax Marquee, Syed Awais Qarni Road, GT Road, Gujranwala",
+        baratAddress: "Syed Awais Qarni Road, GT Road, Gujranwala",
+        baratNotes: "Auspicious Barat procession & celebration",
+        baratMapQuery: "Galax Marquee Syed Awais Qarni Road GT Road Gujranwala",
+
+        walimaTitle: "Walima",
+        walimaDate: "2026-12-28",
+        walimaTime: "8:00 PM",
+        walimaVenue: "Adeel Palace, Jammu Road, Dalowali, Sialkot",
+        walimaAddress: "Jammu Road, Dalowali, Sialkot",
+        walimaNotes: "Blessings, reception & family gathering",
+        walimaMapQuery: "Adeel Palace Jammu Road Dalowali Sialkot"
+      };
+
+      var state = {
+        slideIndex: 0,
+        petalsOn: true,
+        soundOn: false
+      };
+
+      function pad2(num) {
+        var n = parseInt(num, 10);
+        if (isNaN(n)) return "00";
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function formatDotDate(isoDate) {
+        var raw = String(isoDate == null ? "" : isoDate).trim();
+        var isoMatch = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (isoMatch) {
+          return pad2(isoMatch[3]) + "." + pad2(isoMatch[2]) + "." + isoMatch[1];
+        }
+        return raw || "26.12.2026";
+      }
+
+      function formatReadableDate(isoDate) {
+        var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        var raw = String(isoDate == null ? "" : isoDate).trim();
+        var m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (m) {
+          var year = parseInt(m[1], 10);
+          var monthIdx = parseInt(m[2], 10) - 1;
+          var day = parseInt(m[3], 10);
+          if (monthIdx >= 0 && monthIdx < 12) {
+            return months[monthIdx] + " " + day + ", " + year;
+          }
+        }
+        return formatDotDate(raw);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        try {
+          var bar = document.getElementById("toastBar");
+          if (!bar) return;
+          bar.textContent = msg;
+          bar.classList.add("is-visible");
+          if (showToast._timer) clearTimeout(showToast._timer);
+          showToast._timer = setTimeout(function () {
+            bar.classList.remove("is-visible");
+          }, 2200);
+        } catch (_e) {}
+      }
+
+      /* =====================================================================
+         GESTURE-SAFE WEB AUDIO CHIME MELODY TOGGLE
+         ===================================================================== */
+      var soundEngine = {
+        ctx: null,
+        timer: null,
+        step: 0,
+        scale: [293.66, 311.13, 392.00, 440.00, 466.16, 587.33, 440.00, 392.00],
+
+        ensureCtx: function () {
+          try {
+            if (!state.soundOn) return null;
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!this.ctx) {
+              this.ctx = new Ctx();
+            }
+            if (this.ctx.state === "suspended" && typeof this.ctx.resume === "function") {
+              this.ctx.resume().catch(function () {});
+            }
+            return this.ctx;
+          } catch (_e) {
+            return null;
+          }
+        },
+
+        playNote: function (freq) {
+          try {
+            var ctx = this.ensureCtx();
+            if (!ctx || ctx.state !== "running") return;
+            var now = ctx.currentTime;
+            var osc = ctx.createOscillator();
+            var pluck = ctx.createOscillator();
+            var gain = ctx.createGain();
+            var pluckGain = ctx.createGain();
+
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            pluck.type = "triangle";
+            pluck.frequency.setValueAtTime(freq * 1.5, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.04, now + 0.035);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+
+            pluckGain.gain.setValueAtTime(0.0001, now);
+            pluckGain.gain.exponentialRampToValueAtTime(0.014, now + 0.015);
+            pluckGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+            osc.connect(gain);
+            pluck.connect(pluckGain);
+            gain.connect(ctx.destination);
+            pluckGain.connect(ctx.destination);
+
+            osc.start(now);
+            pluck.start(now);
+            osc.stop(now + 1.3);
+            pluck.stop(now + 0.5);
+          } catch (_e) {}
+        },
+
+        start: function () {
+          try {
+            this.stop();
+            if (!state.soundOn) return;
+            var self = this;
+            var ctx = this.ensureCtx();
+            if (ctx) {
+              self.playNote(self.scale[self.step % self.scale.length]);
+              self.step += 1;
+            }
+            this.timer = setInterval(function () {
+              if (!state.soundOn) return;
+              var f = self.scale[self.step % self.scale.length];
+              self.step += 1;
+              self.playNote(f);
+            }, 1100);
+          } catch (_e) {}
+        },
+
+        stop: function () {
+          try {
+            if (this.timer) {
+              clearInterval(this.timer);
+              this.timer = null;
+            }
+          } catch (_e) {}
+        },
+
+        toggle: function () {
+          try {
+            state.soundOn = !state.soundOn;
+            var btn = document.getElementById("btnSoundToggle");
+            var lbl = document.getElementById("soundLabel");
+            if (btn) {
+              btn.setAttribute("aria-pressed", state.soundOn ? "true" : "false");
+              btn.classList.toggle("active-state", state.soundOn);
+            }
+            if (lbl) {
+              lbl.textContent = state.soundOn ? "On" : "Off";
+            }
+            if (state.soundOn) {
+              var ctx = this.ensureCtx();
+              if (!ctx) {
+                state.soundOn = false;
+                if (lbl) lbl.textContent = "Off";
+                if (btn) {
+                  btn.setAttribute("aria-pressed", "false");
+                  btn.classList.remove("active-state");
+                }
+                showToast("Audio unavailable");
+                return;
+              }
+              this.start();
+              showToast("Gentle melody On");
+            } else {
+              this.stop();
+              showToast("Melody Off");
+            }
+          } catch (_e) {
+            state.soundOn = false;
+          }
+        }
+      };
+
+      /* =====================================================================
+         REALISTIC MULTI-LAYERED FLOWER PETAL SHOWER
+         ===================================================================== */
+      var petalShower = {
+        canvas: null,
+        ctx: null,
+        petals: [],
+        windPhase: 0,
+        palette: [
+          { kind: "rose", c1: "#fda4af", c2: "#e11d48", c3: "#881337" },
+          { kind: "blush", c1: "#ffe4e6", c2: "#fb7185", c3: "#be123c" },
+          { kind: "marigold", c1: "#fef08a", c2: "#f59e0b", c3: "#b45309" },
+          { kind: "jasmine", c1: "#ffffff", c2: "#fef3c7", c3: "#eab308" }
+        ],
+
+        resize: function () {
+          try {
+            var shell = document.getElementById("cardShell");
+            if (!this.canvas || !shell) return;
+            var w = shell.clientWidth || window.innerWidth || 390;
+            var h = shell.clientHeight || window.innerHeight || 700;
+            this.canvas.width = Math.max(240, w);
+            this.canvas.height = Math.max(400, h);
+          } catch (_e) {}
+        },
+
+        spawn: function (fromTop, burst, customX, customY) {
+          var pType = this.palette[Math.floor(Math.random() * this.palette.length)];
+          var w = (this.canvas && this.canvas.width) || 390;
+          var h = (this.canvas && this.canvas.height) || 700;
+          var depth = burst ? (0.85 + Math.random() * 0.6) : (0.55 + Math.random() * 0.75);
+          return {
+            kind: pType.kind,
+            c1: pType.c1,
+            c2: pType.c2,
+            c3: pType.c3,
+            depth: depth,
+            x: typeof customX === "number" ? customX + (-24 + Math.random() * 48) : (Math.random() * (w + 60) - 30),
+            y: typeof customY === "number" ? customY + (-14 + Math.random() * 28) : (fromTop ? (-18 - Math.random() * 65) : (Math.random() * h)),
+            vx: (-0.32 + Math.random() * 0.64) * depth * (burst ? 1.6 : 1),
+            vy: (0.65 + Math.random() * 0.85) * depth * (burst ? 1.7 : 1),
+            size: (7 + Math.random() * 6) * depth,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (-0.025 + Math.random() * 0.05) * (burst ? 1.4 : 1),
+            flip: Math.random() * Math.PI * 2,
+            vFlip: (0.025 + Math.random() * 0.03) * (burst ? 1.4 : 1),
+            sway: Math.random() * Math.PI * 2,
+            vSway: 0.018 + Math.random() * 0.02,
+            alpha: Math.min(0.92, 0.52 + depth * 0.34)
+          };
+        },
+
+        init: function () {
+          try {
+            this.canvas = document.getElementById("petalCanvas");
+            this.ctx = this.canvas ? this.canvas.getContext("2d") : null;
+            this.resize();
+            this.petals = [];
+            for (var i = 0; i < 30; i++) {
+              this.petals.push(this.spawn(false, false));
+            }
+          } catch (_e) {}
+        },
+
+        syncButton: function () {
+          try {
+            var btn = document.getElementById("btnPetalToggle");
+            var lbl = document.getElementById("petalLabel");
+            if (btn) {
+              btn.setAttribute("aria-pressed", state.petalsOn ? "true" : "false");
+              btn.classList.toggle("active-state", state.petalsOn);
+            }
+            if (lbl) {
+              lbl.textContent = state.petalsOn ? "On" : "Off";
+            }
+          } catch (_e) {}
+        },
+
+        toggle: function () {
+          try {
+            state.petalsOn = !state.petalsOn;
+            this.syncButton();
+            showToast(state.petalsOn ? "Flower petals On" : "Flower petals Off");
+          } catch (_e) {}
+        },
+
+        showerBurst: function (x, y) {
+          try {
+            if (!state.petalsOn) {
+              state.petalsOn = true;
+              this.syncButton();
+            }
+            if (!this.ctx || !this.canvas) this.init();
+            var h = (this.canvas && this.canvas.height) || 700;
+            for (var i = 0; i < 24; i++) {
+              var pt = this.spawn(true, true, x, y);
+              if (typeof y !== "number") {
+                pt.y = h * (0.03 + Math.random() * 0.35);
+              }
+              this.petals.push(pt);
+            }
+            if (this.petals.length > 82) {
+              this.petals.splice(0, this.petals.length - 82);
+            }
+            showToast("Flower petal shower!");
+          } catch (_e) {}
+        },
+
+        drawPetalShape: function (ctx, p) {
+          var s = p.size;
+          var flipScale = Math.max(0.24, Math.abs(Math.cos(p.flip)));
+          ctx.scale(flipScale, 1);
+
+          var grad = ctx.createRadialGradient(-s * 0.2, -s * 0.25, s * 0.08, 0, 0, s * 1.1);
+          grad.addColorStop(0, p.c1);
+          grad.addColorStop(0.55, p.c2);
+          grad.addColorStop(1, p.c3);
+
+          ctx.beginPath();
+          if (p.kind === "rose" || p.kind === "blush") {
+            ctx.moveTo(0, -s * 0.9);
+            ctx.bezierCurveTo(s * 0.92, -s * 1.0, s * 1.08, s * 0.35, 0, s * 0.96);
+            ctx.bezierCurveTo(-s * 1.08, s * 0.35, -s * 0.92, -s * 1.0, 0, -s * 0.9);
+          } else if (p.kind === "marigold") {
+            ctx.moveTo(0, -s * 1.0);
+            ctx.lineTo(s * 0.65, -s * 0.35);
+            ctx.lineTo(s * 0.45, s * 0.85);
+            ctx.lineTo(0, s * 0.55);
+            ctx.lineTo(-s * 0.45, s * 0.85);
+            ctx.lineTo(-s * 0.65, -s * 0.35);
+          } else {
+            ctx.moveTo(0, -s * 1.05);
+            ctx.bezierCurveTo(s * 0.75, -s * 0.35, s * 0.55, s * 0.65, 0, s * 1.0);
+            ctx.bezierCurveTo(-s * 0.55, s * 0.65, -s * 0.75, -s * 0.35, 0, -s * 1.05);
+          }
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+        },
+
+        step: function () {
+          try {
+            if (this.ctx && this.canvas) {
+              var w = this.canvas.width;
+              var h = this.canvas.height;
+              this.ctx.clearRect(0, 0, w, h);
+
+              if (state.petalsOn) {
+                this.windPhase += 0.01;
+                var wind = Math.sin(this.windPhase) * 0.24;
+                if (this.petals.length < 28) {
+                  this.petals.push(this.spawn(true, false));
+                }
+
+                for (var i = 0; i < this.petals.length; i++) {
+                  var p = this.petals[i];
+                  p.sway += p.vSway;
+                  p.flip += p.vFlip;
+                  p.x += (p.vx + wind * p.depth) + Math.sin(p.sway) * 0.4 * p.depth;
+                  p.y += p.vy;
+                  p.rot += p.vRot;
+
+                  if (p.y > h + 24 || p.x < -50 || p.x > w + 50) {
+                    this.petals[i] = this.spawn(true, false);
+                    continue;
+                  }
+
+                  this.ctx.save();
+                  this.ctx.translate(p.x, p.y);
+                  this.ctx.rotate(p.rot);
+                  this.ctx.globalAlpha = p.alpha;
+                  this.drawPetalShape(this.ctx, p);
+                  this.ctx.restore();
+                }
+              }
+            }
+          } catch (_e) {}
+
+          var self = this;
+          window.requestAnimationFrame(function () {
+            self.step();
+          });
+        }
+      };
+
+      /* =====================================================================
+         COUNTDOWN & .ICS CALENDAR EXPORT
+         ===================================================================== */
+      function updateCountdown() {
+        try {
+          var dEl = document.getElementById("cdDays");
+          var hEl = document.getElementById("cdHours");
+          var mEl = document.getElementById("cdMins");
+          var sEl = document.getElementById("cdSecs");
+          if (!dEl || !hEl || !mEl || !sEl) return;
+
+          var targetMs = Date.parse(INVITATION_DATA.countdownTarget);
+          if (isNaN(targetMs)) {
+            targetMs = Date.now() + 86400000 * 14;
+          }
+
+          var diff = Math.max(0, targetMs - Date.now());
+          var totalSecs = Math.floor(diff / 1000);
+          var days = Math.floor(totalSecs / 86400);
+          var hours = Math.floor((totalSecs % 86400) / 3600);
+          var mins = Math.floor((totalSecs % 3600) / 60);
+          var secs = totalSecs % 60;
+
+          dEl.textContent = pad2(days);
+          hEl.textContent = pad2(hours);
+          mEl.textContent = pad2(mins);
+          sEl.textContent = pad2(secs);
+        } catch (_e) {}
+      }
+
+      function formatIcsUtc(dt) {
+        return (
+          dt.getUTCFullYear() +
+          pad2(dt.getUTCMonth() + 1) +
+          pad2(dt.getUTCDate()) +
+          "T" +
+          pad2(dt.getUTCHours()) +
+          pad2(dt.getUTCMinutes()) +
+          pad2(dt.getUTCSeconds()) +
+          "Z"
+        );
+      }
+
+      function escapeIcs(text) {
+        return String(text || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/\n/g, "\\n")
+          .replace(/;/g, "\\;")
+          .replace(/,/g, "\\,");
+      }
+
+      function downloadCeremonyIcs(ceremonyKey) {
+        try {
+          var d = INVITATION_DATA;
+          var title = d.mehndiTitle;
+          var isoDate = d.mehndiDate;
+          var timeStr = d.mehndiTime;
+          var venue = d.mehndiVenue;
+          var address = d.mehndiAddress;
+          var notes = d.mehndiNotes;
+
+          if (ceremonyKey === "barat") {
+            title = d.baratTitle;
+            isoDate = d.baratDate;
+            timeStr = d.baratTime;
+            venue = d.baratVenue;
+            address = d.baratAddress;
+            notes = d.baratNotes;
+          } else if (ceremonyKey === "walima") {
+            title = d.walimaTitle;
+            isoDate = d.walimaDate;
+            timeStr = d.walimaTime;
+            venue = d.walimaVenue;
+            address = d.walimaAddress;
+            notes = d.walimaNotes;
+          }
+
+          var startDate = new Date(Date.parse(isoDate + "T19:00:00Z"));
+          if (isNaN(startDate.getTime())) {
+            startDate = new Date(Date.now() + 86400000 * 14);
+          }
+          var endDate = new Date(startDate.getTime() + 4 * 3600000);
+
+          var fullVenue = address && venue.indexOf(address) === -1 ? (venue + ", " + address) : venue;
+          var summary = title + " — " + d.groom + " & " + d.bride;
+          var description =
+            formatDotDate(isoDate) +
+            (timeStr ? (" (" + timeStr + ")") : "") +
+            " | Venue: " + fullVenue +
+            (notes ? (" | " + notes) : "") +
+            " | Hosts: " + d.groomFamily + " & " + d.brideFamily;
+
+          var ics = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Shaadi Mubarak//Pakistani Wedding Invitation//EN",
+            "BEGIN:VEVENT",
+            "UID:" + Date.now() + "-" + ceremonyKey + "@shaadi-invitation.pk",
+            "DTSTAMP:" + formatIcsUtc(new Date()),
+            "DTSTART:" + formatIcsUtc(startDate),
+            "DTEND:" + formatIcsUtc(endDate),
+            "SUMMARY:" + escapeIcs(summary),
+            "LOCATION:" + escapeIcs(fullVenue),
+            "DESCRIPTION:" + escapeIcs(description),
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].join("\r\n");
+
+          var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = (title + "-" + d.groom + "-" + formatDotDate(isoDate) + ".ics").replace(/[^a-zA-Z0-9._-]/g, "-");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1500);
+          showToast(title + " calendar (.ics) downloaded");
+        } catch (_e) {
+          showToast("Calendar download unavailable");
+        }
+      }
+
+      /* =====================================================================
+         FOUR STORY SLIDES RENDERER
+         ===================================================================== */
+      var TOTAL_SLIDES = 4;
+
+      function buildMapsHref(query, fallbackVenue) {
+        var q = String(query || "").trim() || String(fallbackVenue || "").trim() || "Pakistan";
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      }
+
+      function mehrabCrestSvg() {
+        return (
+          '<svg width="152" height="44" viewBox="0 0 152 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<path d="M16 42V23C16 11.5 29 5 41 10.5C50 5.5 63 3.8 76 2C89 3.8 102 5.5 111 10.5C123 5 136 11.5 136 23V42" stroke="#fce5a6" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M28 42V25C28 17.5 37 13.5 46 16.8C56 11.2 66 9.8 76 8.2C86 9.8 96 11.2 106 16.8C115 13.5 124 17.5 124 25V42" stroke="#d8a74a" stroke-width="1.2" stroke-dasharray="3 2"/>' +
+          '<path d="M76 13C80.5 16.8 80.5 23 76 26.8C71.5 23 71.5 16.8 76 13Z" fill="#fce5a6" fill-opacity="0.88"/>' +
+          '</svg>'
+        );
+      }
+
+      function renderSlideHtml(index) {
+        var d = INVITATION_DATA;
+        var groom = escapeHtml(d.groom);
+        var bride = escapeHtml(d.bride);
+        var groomFam = escapeHtml(d.groomFamily);
+        var brideFam = escapeHtml(d.brideFamily);
+        var hostNote = escapeHtml(d.hostNote);
+
+        // Slide 0: Cover — Bismillah, wedding invitation badge, couple/host family names, countdown clock, Open Invitation button (NO Mehndi/Barat/Walima details)
+        if (index === 0) {
+          return (
+            '<article class="slide-card">' +
+            '<div class="mehrab-wrap">' + mehrabCrestSvg() + '</div>' +
+            '<p class="bismillah-line">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>' +
+            '<span class="islamic-pill">Shaadi Mubarak • Wedding Invitation</span>' +
+            '<h1 class="couple-names">' + groom + '<span class="couple-amp">&amp;</span>' + bride + '</h1>' +
+            '<p class="lead-copy"><strong>' + groomFam + '</strong><br/>&amp;<br/><strong>' + brideFam + '</strong></p>' +
+            '<div class="detail-panel">' +
+            '<p class="panel-label">Countdown to Mehndi (' + escapeHtml(formatDotDate(d.mehndiDate)) + ')</p>' +
+            '<div class="countdown-grid">' +
+            '<div class="cd-cell"><span id="cdDays" class="cd-num">00</span><span class="cd-lbl">Days</span></div>' +
+            '<div class="cd-cell"><span id="cdHours" class="cd-num">00</span><span class="cd-lbl">Hours</span></div>' +
+            '<div class="cd-cell"><span id="cdMins" class="cd-num">00</span><span class="cd-lbl">Mins</span></div>' +
+            '<div class="cd-cell"><span id="cdSecs" class="cd-num">00</span><span class="cd-lbl">Secs</span></div>' +
+            '</div>' +
+            '</div>' +
+            '<button id="btnOpenInvitation" type="button" class="cta-gold-btn">' +
+            '<span>Open Invitation</span>' +
+            '<span>→</span>' +
+            '</button>' +
+            '<button type="button" class="ghost-pill-btn js-toss-petals" style="width:100%; margin-top:7px;">🌸 Tap To Toss Flower Petals</button>' +
+            '</article>'
+          );
+        }
+
+        // Slide 1: Mehndi
+        if (index === 1) {
+          var mTitle = escapeHtml(d.mehndiTitle);
+          var mDot = escapeHtml(formatDotDate(d.mehndiDate));
+          var mRead = escapeHtml(formatReadableDate(d.mehndiDate));
+          var mTime = escapeHtml(d.mehndiTime);
+          var mVenue = escapeHtml(d.mehndiVenue);
+          var mAddr = escapeHtml(d.mehndiAddress);
+          var mNotes = escapeHtml(d.mehndiNotes);
+          var mMap = escapeHtml(buildMapsHref(d.mehndiMapQuery, d.mehndiVenue + " " + d.mehndiAddress));
+
+          return (
+            '<article class="slide-card">' +
+            '<div class="mehrab-wrap">' + mehrabCrestSvg() + '</div>' +
+            '<p class="kicker-line">Henna, Marigold &amp; Joy</p>' +
+            '<h2 class="ceremony-heading">' + mTitle + '</h2>' +
+            '<p class="lead-copy">' + groom + ' &amp; ' + bride + '</p>' +
+            '<div class="detail-panel">' +
+            '<p class="panel-label">Date &amp; Time</p>' +
+            '<p class="panel-value">' + mDot + ' (' + mRead + ')' + (mTime ? (' • ' + mTime) : '') + '</p>' +
+            '<div class="gold-divider"></div>' +
+            '<p class="panel-label">Venue &amp; Address</p>' +
+            '<p class="panel-value">' + mVenue + '</p>' +
+            (mAddr ? ('<p class="panel-sub">' + mAddr + '</p>') : '') +
+            (mNotes ? ('<div class="gold-divider"></div><p class="panel-label">Notes</p><p class="panel-sub">' + mNotes + '</p>') : '') +
+            '</div>' +
+            '<a href="' + mMap + '" target="_blank" rel="noopener noreferrer" class="cta-gold-btn">Open Google Maps ↗</a>' +
+            '<div class="grid-2">' +
+            '<button type="button" class="ghost-pill-btn js-ics-btn" data-ceremony="mehndi">📅 Add to Calendar .ics</button>' +
+            '<button type="button" class="ghost-pill-btn js-toss-petals">🌸 Toss Petals</button>' +
+            '</div>' +
+            '</article>'
+          );
+        }
+
+        // Slide 2: Barat
+        if (index === 2) {
+          var bTitle = escapeHtml(d.baratTitle);
+          var bDot = escapeHtml(formatDotDate(d.baratDate));
+          var bRead = escapeHtml(formatReadableDate(d.baratDate));
+          var bTime = escapeHtml(d.baratTime);
+          var bVenue = escapeHtml(d.baratVenue);
+          var bAddr = escapeHtml(d.baratAddress);
+          var bNotes = escapeHtml(d.baratNotes);
+          var bMap = escapeHtml(buildMapsHref(d.baratMapQuery, d.baratVenue + " " + d.baratAddress));
+
+          return (
+            '<article class="slide-card">' +
+            '<div class="mehrab-wrap">' + mehrabCrestSvg() + '</div>' +
+            '<p class="kicker-line">Auspicious Barat Gathering</p>' +
+            '<h2 class="ceremony-heading">' + bTitle + '</h2>' +
+            '<p class="lead-copy">' + groom + ' &amp; ' + bride + '</p>' +
+            '<div class="detail-panel">' +
+            '<p class="panel-label">Date &amp; Time</p>' +
+            '<p class="panel-value">' + bDot + ' (' + bRead + ')' + (bTime ? (' • ' + bTime) : '') + '</p>' +
+            '<div class="gold-divider"></div>' +
+            '<p class="panel-label">Venue &amp; Address</p>' +
+            '<p class="panel-value">' + bVenue + '</p>' +
+            (bAddr ? ('<p class="panel-sub">' + bAddr + '</p>') : '') +
+            (bNotes ? ('<div class="gold-divider"></div><p class="panel-label">Notes</p><p class="panel-sub">' + bNotes + '</p>') : '') +
+            '</div>' +
+            '<a href="' + bMap + '" target="_blank" rel="noopener noreferrer" class="cta-gold-btn">Open Google Maps ↗</a>' +
+            '<div class="grid-2">' +
+            '<button type="button" class="ghost-pill-btn js-ics-btn" data-ceremony="barat">📅 Add to Calendar .ics</button>' +
+            '<button type="button" class="ghost-pill-btn js-toss-petals">🌸 Toss Petals</button>' +
+            '</div>' +
+            '</article>'
+          );
+        }
+
+        // Slide 3: Walima & Host Family Contact ONLY (Call/WhatsApp links, NO guest RSVP form)
+        var wTitle = escapeHtml(d.walimaTitle);
+        var wDot = escapeHtml(formatDotDate(d.walimaDate));
+        var wRead = escapeHtml(formatReadableDate(d.walimaDate));
+        var wTime = escapeHtml(d.walimaTime);
+        var wVenue = escapeHtml(d.walimaVenue);
+        var wAddr = escapeHtml(d.walimaAddress);
+        var wNotes = escapeHtml(d.walimaNotes);
+        var wMap = escapeHtml(buildMapsHref(d.walimaMapQuery, d.walimaVenue + " " + d.walimaAddress));
+
+        var telHref = escapeHtml("tel:" + (String(d.hostPhone || "").replace(/[^+\d]/g, "") || "+923249650196"));
+        var waDigits = String(d.hostPhone || "").replace(/\D/g, "");
+        var waText = encodeURIComponent("Assalamu Alaikum! Mubarak to " + d.groom + " & " + d.bride + ".");
+        var waHref = escapeHtml("https://wa.me/" + waDigits + "?text=" + waText);
+
+        return (
+          '<article class="slide-card">' +
+          '<div class="mehrab-wrap">' + mehrabCrestSvg() + '</div>' +
+          '<p class="kicker-line">' + wTitle + ' &amp; Host Family Contact</p>' +
+          '<h2 class="ceremony-heading">' + wTitle + '</h2>' +
+          '<div class="detail-panel">' +
+          '<p class="panel-label">Date &amp; Time</p>' +
+          '<p class="panel-value">' + wDot + ' (' + wRead + ')' + (wTime ? (' • ' + wTime) : '') + '</p>' +
+          '<div class="gold-divider"></div>' +
+          '<p class="panel-label">Venue &amp; Address</p>' +
+          '<p class="panel-value">' + wVenue + '</p>' +
+          (wAddr ? ('<p class="panel-sub">' + wAddr + '</p>') : '') +
+          (wNotes ? ('<p class="panel-sub">' + wNotes + '</p>') : '') +
+          '</div>' +
+          '<div class="detail-panel">' +
+          '<p class="panel-label">Host Family Contact</p>' +
+          '<p class="panel-value">' + groomFam + ' &amp; ' + brideFam + '</p>' +
+          '<p class="panel-sub"><strong>Phone / WhatsApp:</strong> ' + escapeHtml(d.hostPhone) + '</p>' +
+          '<p class="panel-sub">' + hostNote + '</p>' +
+          '<div class="grid-2">' +
+          '<a href="' + telHref + '" class="ghost-pill-btn">📞 Call Host</a>' +
+          '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="ghost-pill-btn">💬 WhatsApp Host</a>' +
+          '</div>' +
+          '</div>' +
+          '<a href="' + wMap + '" target="_blank" rel="noopener noreferrer" class="cta-gold-btn">Open Walima Map ↗</a>' +
+          '<div class="grid-2">' +
+          '<button type="button" class="ghost-pill-btn js-ics-btn" data-ceremony="walima">📅 Add to Calendar .ics</button>' +
+          '<button type="button" class="ghost-pill-btn js-toss-petals">🌸 Toss Petals</button>' +
+          '</div>' +
+          '</article>'
+        );
+      }
+
+      function syncNavigationChrome(idx) {
+        try {
+          var shell = document.getElementById("cardShell");
+          if (shell) {
+            shell.classList.remove("theme-slide-1", "theme-slide-2", "theme-slide-3");
+            if (idx >= 1 && idx <= 3) {
+              shell.classList.add("theme-slide-" + idx);
+            }
+          }
+
+          var counter = document.getElementById("slideCounter");
+          if (counter) {
+            counter.textContent = (idx + 1) + " / " + TOTAL_SLIDES;
+          }
+
+          var tabs = document.querySelectorAll("#chapterTabs .chapter-tab");
+          for (var i = 0; i < tabs.length; i++) {
+            var tIdx = parseInt(tabs[i].getAttribute("data-slide"), 10);
+            tabs[i].classList.toggle("is-current", tIdx === idx);
+          }
+
+          var fills = document.querySelectorAll("#progressStrip .progress-fill");
+          for (var j = 0; j < fills.length; j++) {
+            fills[j].style.width = j <= idx ? "100%" : "0%";
+          }
+        } catch (_e) {}
+      }
+
+      function bindSlideButtons() {
+        try {
+          var openBtn = document.getElementById("btnOpenInvitation");
+          if (openBtn) {
+            openBtn.addEventListener("click", function () {
+              if (state.soundOn && soundEngine.ctx) {
+                soundEngine.playNote(587.33);
+              }
+              goToSlide(1);
+            });
+          }
+
+          var tossBtns = document.querySelectorAll("#slideMount .js-toss-petals");
+          for (var p = 0; p < tossBtns.length; p++) {
+            tossBtns[p].addEventListener("click", function (ev) {
+              var rect = this.getBoundingClientRect();
+              var shellRect = document.getElementById("cardShell").getBoundingClientRect();
+              var cx = (ev.clientX || (rect.left + rect.width / 2)) - shellRect.left;
+              var cy = (ev.clientY || (rect.top + rect.height / 2)) - shellRect.top;
+              petalShower.showerBurst(cx, cy);
+            });
+          }
+
+          var icsBtns = document.querySelectorAll("#slideMount .js-ics-btn");
+          for (var k = 0; k < icsBtns.length; k++) {
+            icsBtns[k].addEventListener("click", function () {
+              var key = this.getAttribute("data-ceremony") || "mehndi";
+              downloadCeremonyIcs(key);
+            });
+          }
+        } catch (_e) {}
+      }
+
+      function goToSlide(targetIdx) {
+        try {
+          var num = Number(targetIdx);
+          if (isNaN(num)) num = 0;
+          var safeIdx = ((num % TOTAL_SLIDES) + TOTAL_SLIDES) % TOTAL_SLIDES;
+          state.slideIndex = safeIdx;
+
+          var mount = document.getElementById("slideMount");
+          if (mount) {
+            mount.innerHTML = renderSlideHtml(safeIdx);
+          }
+
+          syncNavigationChrome(safeIdx);
+          updateCountdown();
+          bindSlideButtons();
+
+          var vp = document.getElementById("stageViewport");
+          if (vp) vp.scrollTop = 0;
+        } catch (_e) {
+          var fallback = document.getElementById("slideMount");
+          state.slideIndex = 0;
+          if (fallback) {
+            fallback.innerHTML = renderSlideHtml(0);
+          }
+          syncNavigationChrome(0);
+        }
+      }
+
+      /* =====================================================================
+         GLOBAL CONTROLS & INITIALIZATION
+         ===================================================================== */
+      function bindEvents() {
+        try {
+          document.getElementById("btnPrevSlide").addEventListener("click", function () {
+            goToSlide(state.slideIndex - 1);
+          });
+
+          document.getElementById("btnNextSlide").addEventListener("click", function () {
+            goToSlide(state.slideIndex + 1);
+          });
+
+          var tabs = document.querySelectorAll("#chapterTabs .chapter-tab");
+          for (var t = 0; t < tabs.length; t++) {
+            tabs[t].addEventListener("click", function () {
+              goToSlide(parseInt(this.getAttribute("data-slide"), 10));
+            });
+          }
+
+          var segs = document.querySelectorAll("#progressStrip .progress-seg");
+          for (var s = 0; s < segs.length; s++) {
+            (function (idx) {
+              segs[idx].addEventListener("click", function () {
+                goToSlide(idx);
+              });
+            })(s);
+          }
+
+          document.getElementById("btnSoundToggle").addEventListener("click", function () {
+            soundEngine.toggle();
+          });
+
+          document.getElementById("btnPetalToggle").addEventListener("click", function () {
+            petalShower.toggle();
+          });
+
+          document.getElementById("btnPetalBoost").addEventListener("click", function () {
+            petalShower.showerBurst();
+          });
+
+          document.addEventListener("keydown", function (ev) {
+            if (ev.key === "ArrowRight") {
+              ev.preventDefault();
+              goToSlide(state.slideIndex + 1);
+            } else if (ev.key === "ArrowLeft") {
+              ev.preventDefault();
+              goToSlide(state.slideIndex - 1);
+            }
+          });
+
+          var vp = document.getElementById("stageViewport");
+          if (vp) {
+            var touchStartX = null;
+            var touchStartY = null;
+            vp.addEventListener("touchstart", function (ev) {
+              if (ev.touches && ev.touches.length === 1) {
+                touchStartX = ev.touches[0].clientX;
+                touchStartY = ev.touches[0].clientY;
+              }
+            }, { passive: true });
+
+            vp.addEventListener("touchend", function (ev) {
+              if (touchStartX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+              var dx = ev.changedTouches[0].clientX - touchStartX;
+              var dy = ev.changedTouches[0].clientY - touchStartY;
+              touchStartX = null;
+              touchStartY = null;
+              if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+                if (dx < 0) goToSlide(state.slideIndex + 1);
+                else goToSlide(state.slideIndex - 1);
+              }
+            }, { passive: true });
+          }
+
+          window.addEventListener("resize", function () {
+            petalShower.resize();
+          });
+        } catch (_e) {}
+      }
+
+      function initApp() {
+        try {
+          bindEvents();
+          goToSlide(0);
+          petalShower.init();
+          petalShower.step();
+          setInterval(updateCountdown, 1000);
+        } catch (_e) {
+          var mount = document.getElementById("slideMount");
+          if (mount) {
+            mount.innerHTML = renderSlideHtml(0);
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
